@@ -46,6 +46,15 @@ Contains the following properties:
 * `str(allProgramsUrl)`: Internal URL string for academic program listing.
 
 ## Functions
+### \_\_init\_\_(fetchPrograms, cachePages, allProgramsUrl, programUrl)
+* `bool(fetchPrograms) = True`: Populate `all_plo_dict` upon initialization.
+* `bool(cachePages) = False`: Creates a json file storing HTML from each page. Mostly used for testing.
+* `str(allProgramsUrl) = "http://www.butte.edu/academicprograms/"`: URL to BC Academic Program Listing.
+* `str(programUrl) = "http://www.butte.edu/academicprograms/program_details.php?year=8&program_id="`: Query URL for BC Academic Programs details.
+
+### \_\_del\_\_
+Writes any cached pages to a json file.
+
 ### getAllPLOs()
 Constructs list of PLO data.
 * `return [plo_object]`: A list of PLO objects.
