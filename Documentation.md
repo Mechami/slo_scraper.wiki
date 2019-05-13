@@ -13,7 +13,7 @@ Valid codes for degree types:
 * `str(Noncredit Certificate)`: Noncredit Certificate.
 
 ## Subobjects
-### Course object
+### Course object `cour_object`
 Structure used to map course codes to their associated names.
 Contains the following properties:
 * `str(cour_code)`: The class code of course.
@@ -31,6 +31,12 @@ Contains the following properties:
 * `str(chair)`: The name of the chair for the department associated with this PLO object.
 * `str(deg_type)`: The degree code associated with this PLO object.
 * `[dict(courses)]`: A list of course objects.
+
+### Program Object `prog_object`
+Dictionary mapping program ids to PLO objects.
+Contains the following properties:
+* `str(key)`: Program id.
+* `[plo_object(value)]`: List of PLO objects associated with this program id.
 
 ## Members
 * `bool(cachePages)`: Status flag for page-caching.
@@ -50,33 +56,33 @@ Constructs list of PLO data.
 
 ### getPLOList()
 * `return [plo_object]`: A list of PLO objects.
-* Returns a list of all programs currently stored in the dictionary.
 
 ### getPLOs(pid)
+Retrieves a list of PLOs associated with a program id.
 * `str(pid)`: The identifier number of the program.
-* Returns a list of PLO data objects.
+* `return [plo_object]`: The PLOs associated with the specified program.
 
 ### getProgramNames()
-* Returns a list of program names.
-* **Depends on:** parsePrograms()
+Returns a list of program names.
+* `return [str]`: List of program names.
+###### Must call `parsePrograms()` beforehand.
 
 ### getPrograms()
-* Returns a list of program ids in string format.
+Returns a list of program ids.
+* `return [str]`: List of program ids.
 
 ### parseProgramPage(pid, page)
 Parses the PLOs from an individual program page.
 * `str(pid)`: The program id.
 * `str(page)`: Bytestring representing the HTML page.
-* Returns nothing.
 
 ### parsePrograms()
 Parses the program ids, names, types, and departments from the academic program listings.
-* Returns the dictionary of PLO objects.
+* `return dict(prog_object)`: Dictionary of program id to PLO object mappings.
 
 ### processProgramRow(row)
 Creates a key for new program ids in the PLO dictionary and fills it with initial PLO data.
 * `bs4.element.Tag(row)`: A row from the table on the academic program page.
-* Returns nothing.
 
 # PLODB
 Class object for submitting data to a database.
