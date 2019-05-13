@@ -19,7 +19,7 @@ Contains the following properties:
 * `str(cour_code)`: The class code of course.
 * `str(cour_name)`: The human-friendly name of the class.
 
-### PLO Object
+### PLO Object `plo_object`
 Structure used for submitting PLO data to the database.
 Contains the following properties:
 * `str(pid)`: The program id for the PLO object.
@@ -32,15 +32,24 @@ Contains the following properties:
 * `str(deg_type)`: The degree code associated with this PLO object.
 * `[dict(courses)]`: A list of course objects.
 
-## Functions:
+## Members
+* `bool(cachePages)`: Status flag for page-caching.
+* `dict(all_plo_dict)`: Internal dictionary of PLO Objects.
+* `dict(pageCache)`: Internal dictionary of page caches.
+* `str(programUrl)`: Internal URL string for the current program page being processed.
+* `str(allProgramsUrl)`: Internal URL string for academic program listing.
+
+## Functions
 ### getAllPLOs()
-* Constructs and returns a list of PLO data.
+Constructs list of PLO data.
+* `return [plo_object]`: A list of PLO objects.
 
 ### getPage(url)
 * `str(url)`: URL of web page to scrape.
-* Returns un-parsed content of specified webpage.
+* `return bytes()`: Unparsed content of specified webpage.
 
 ### getPLOList()
+* `return [plo_object]`: A list of PLO objects.
 * Returns a list of all programs currently stored in the dictionary.
 
 ### getPLOs(pid)
@@ -55,16 +64,24 @@ Contains the following properties:
 * Returns a list of program ids in string format.
 
 ### parseProgramPage(pid, page)
+Parses the PLOs from an individual program page.
 * `str(pid)`: The program id.
 * `str(page)`: Bytestring representing the HTML page.
-* Parses the PLOs from an individual program page.
 * Returns nothing.
 
 ### parsePrograms()
-* Parses the program ids, names, types, and departments from the academic program listings.
+Parses the program ids, names, types, and departments from the academic program listings.
 * Returns the dictionary of PLO objects.
 
 ### processProgramRow(row)
+Creates a key for new program ids in the PLO dictionary and fills it with initial PLO data.
 * `bs4.element.Tag(row)`: A row from the table on the academic program page.
-* Creates a key for new program ids in the PLO dictionary and fills it with initial PLO data.
 * Returns nothing.
+
+# PLODB
+Class object for submitting data to a database.
+
+## Functions:
+### \_\_init\_\_
+Constructor for PLODB object. Establishes a connection to a specified database and prepares it for use.
+* `pymysql.connections.Connection(connection) = None`: Connection to use when constructing a PLODB object. Connects to a test database if no connection specified.
