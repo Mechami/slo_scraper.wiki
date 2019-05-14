@@ -1,18 +1,15 @@
-# PLOScraper
-Class object for scraping learning outcomes from the Butte College academic program listings.
-
-## Enumerations
+# Enumerations
 ### Degree Types
 Valid codes for degree types:
-* `str(AA)`: AA Degree.
-* `str(AS)`: AS Degree.
-* `str(AA-T)`: AA-T Degree.
-* `str(AS-T)`: AS-T Degree.
-* `str(CERT)`: Certificate.
-* `str(CA)`: Certificate of Achievement.
-* `str(Noncredit Certificate)`: Noncredit Certificate.
+* `AA`: AA Degree.
+* `AS`: AS Degree.
+* `AA-T`: AA-T Degree.
+* `AS-T`: AS-T Degree.
+* `CERT`: Certificate.
+* `CA`: Certificate of Achievement.
+* `Noncredit Certificate`: Noncredit Certificate.
 
-## Subobjects
+# Common objects
 ### Course object `cour_object`
 Structure used to map course codes to their associated names.
 Contains the following properties:
@@ -37,6 +34,9 @@ Dictionary mapping program ids to PLO objects.
 Contains the following properties:
 * `str(key)`: Program id.
 * `[plo_object(value)]`: List of PLO objects associated with this program id.
+
+# PLOScraper
+Class object for scraping learning outcomes from the Butte College academic program listings.
 
 ## Members
 * `bool(cachePages)`: Status flag for page-caching.
@@ -96,7 +96,19 @@ Creates a key for new program ids in the PLO dictionary and fills it with initia
 # PLODB
 Class object for submitting data to a database.
 
-## Functions:
+## Members
+* `pymysql.connections.Connection(connection)`: Connection handle to the database.
+* `bool(close_on_del)`: Flag for connection closure on destruction.
+* `pymysql.cursors.DictCursor(cursor)`: Cursor object associated with the connection.
+
+## Functions
 ### \_\_init\_\_
 Constructor for PLODB object. Establishes a connection to a specified database and prepares it for use.
 * `pymysql.connections.Connection(connection) = None`: Connection to use when constructing a PLODB object. Connects to a test database if no connection specified.
+
+### \_\_del\_\_
+Destructor for PLODB object. Closes the database connection.
+
+### insert(plo_data)
+Inserts a program into the database along with its PLOs and other data.
+* `plo_object(plo_data)`: The PLO object to insert into the database.
