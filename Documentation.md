@@ -1,13 +1,13 @@
 # Enumerations
 ### Degree Types
 Valid codes for degree types:
-* `AA`: AA Degree.
-* `AS`: AS Degree.
-* `AA-T`: AA-T Degree.
-* `AS-T`: AS-T Degree.
-* `CERT`: Certificate.
-* `CA`: Certificate of Achievement.
-* `Noncredit Certificate`: Noncredit Certificate.
+* `'AA'`: AA Degree.
+* `'AS'`: AS Degree.
+* `'AA-T'`: AA-T Degree.
+* `'AS-T'`: AS-T Degree.
+* `'CERT'`: Certificate.
+* `'CA'`: Certificate of Achievement.
+* `'Noncredit Certificate'`: Noncredit Certificate.
 
 # Common objects
 ### Course object `cour_object`
