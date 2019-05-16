@@ -5,9 +5,9 @@ Text pertaining to code is formatted `like this`.
 Enumeration values are formatted as the type they are implemented as (Eg. `'strings'`).
 For example:
 ### Error codes
-*`int(OK) = 0`
-*`int(NOMEM) = 1`
-*`int(OTHER) = 2`
+* `int(OK) = 0`
+* `int(NOMEM) = 1`
+* `int(OTHER) = 2`
 
 ## Classes and Objects
 Classes are referenced by their name followed by a code-friendly typename formatted in an inline code-block.
